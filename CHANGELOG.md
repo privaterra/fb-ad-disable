@@ -3,6 +3,22 @@
 Notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 Each release on GitHub carries the section for its version.
 
+## [1.8.1] - 2026-11-30
+
+Ready for the Chrome Web Store. The script works as in 1.8.0; what changed is the package and the documentation.
+
+### Added
+
+- **Icons.** The extension has its own icon (a shield with a struck-through "AD") in the toolbar, on `chrome://extensions` and in the store, at 16, 32, 48 and 128 pixels. The zip includes them; the store refuses a package without a 128-pixel icon.
+- **[PRIVACY.md](PRIVACY.md), the privacy policy**: what the extension reads, what it keeps and where, what it sends (nothing), the permissions, and the Limited Use statement of the Chrome Web Store User Data Policy. It is in the zip as well.
+- **[INSTALL.md](INSTALL.md)**: installing the extension, the userscript or the console script, the permissions, updating, removing the extension with its data, and checking a download.
+- **[STORE_LISTING.md](STORE_LISTING.md)**: everything the Chrome Web Store Developer Dashboard asks for, ready to paste: name, summary, description, category, images, single purpose, permission justifications, data disclosures, privacy policy URL and distribution.
+- **Store images** in `store/`: five 1280×800 screenshots, the store icon and two promo tiles, drawn from the real panel by `npm run store-assets`.
+
+### Changed
+
+- The README's install steps moved to INSTALL.md; the README keeps a summary, and notes the live run of 1.8.0.
+
 ## [1.8.0] - 2026-11-22
 
 From a live run of 1.7.2, in which the Ad topics step worked for the first time: it opened "View and manage topics", found 67 topics, set 64 to "See less" in under eight minutes and skipped 3 as remembered, with no failure. The same log showed the page of "Special topics": six switches.
@@ -194,6 +210,7 @@ Development versions, not published.
 - **1.1.0** - Remembered advertisers, log saving, progress bars with time left, advertiser details as CSV.
 - **1.0.0** - First version: the menu, the advertiser and ad-data tasks, the three privacy levels, dry run and the report.
 
+[1.8.1]: https://github.com/privaterra/fb-ad-disable/releases/tag/v1.8.1
 [1.8.0]: https://github.com/privaterra/fb-ad-disable/releases/tag/v1.8.0
 [1.7.2]: https://github.com/privaterra/fb-ad-disable/releases/tag/v1.7.2
 [1.7.1]: https://github.com/privaterra/fb-ad-disable/releases/tag/v1.7.1

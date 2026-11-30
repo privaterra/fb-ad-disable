@@ -1,13 +1,14 @@
 # fb-ad-disable
 
 [![CI](https://github.com/privaterra/fb-ad-disable/actions/workflows/ci.yml/badge.svg)](https://github.com/privaterra/fb-ad-disable/actions/workflows/ci.yml)
-[Latest release](https://github.com/privaterra/fb-ad-disable/releases/latest) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[Latest release](https://github.com/privaterra/fb-ad-disable/releases/latest) · [Install](INSTALL.md) · [Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md) · [Security](SECURITY.md)
 
 A script for Google Chrome that works through Facebook's own settings pages for you, while you are logged in, to:
 
 - stop advertisers and data brokers that uploaded a contact list containing your details from using it to target you,
 - hide the advertisers Facebook lists for you,
 - switch off the ad settings that let Meta use partner data, your profile categories and your activity off Meta,
+- set every ad topic, and the special topics (alcohol, parenting, pets, politics, gambling, body weight), to "See less",
 - clear (and optionally disconnect) your off-Meta activity,
 - switch off the AI features Facebook lets you switch off,
 - tighten your audience and visibility settings to a level you choose: **Default**, **Moderate** or **Max**.
@@ -16,7 +17,7 @@ You pick what to run from a menu, press **Start**, and get a report at the end.
 
 <img src="docs/menu.png" alt="The fb-ad-disable menu" width="372">
 
-The script only clicks controls on facebook.com, the same ones you would click by hand. It has no server, collects nothing and sends nothing anywhere.
+The script only clicks controls on facebook.com, the same ones you would click by hand. It has no server and sends nothing anywhere: what it reads and remembers stays in your browser. See the [privacy policy](PRIVACY.md).
 
 ## Before you start
 
@@ -28,42 +29,15 @@ The script only clicks controls on facebook.com, the same ones you would click b
 
 ## How to use it
 
-There are three ways to run the same file, `fb-ad-disable.js`. The extension is the most convenient because a full run moves between `www.facebook.com` and `accountscenter.facebook.com`, and only the extension and the userscript survive those page loads without your help.
+The same script, `fb-ad-disable.js`, runs three ways. [INSTALL.md](INSTALL.md) has the steps for each, how to update, and how to remove it with its data.
 
-### Option 1: Chrome extension (recommended)
+| Way | In short |
+| --- | --- |
+| **Chrome extension** (recommended) | Download `fb-ad-disable-<version>.zip` from the [latest release](https://github.com/privaterra/fb-ad-disable/releases/latest), unzip it, and in `chrome://extensions` turn on **Developer mode** and click **Load unpacked**. Then open Facebook and click the toolbar icon. Not on the Chrome Web Store yet; [STORE_LISTING.md](STORE_LISTING.md) has everything the submission needs. |
+| **Userscript** | Install [`fb-ad-disable.user.js`](https://github.com/privaterra/fb-ad-disable/releases/latest/download/fb-ad-disable.user.js) in Tampermonkey or Violentmonkey, then **Open FB Ad Disable** from its menu on Facebook. |
+| **DevTools console** | Paste `fb-ad-disable.js` into the console on Facebook. Nothing to install, but the menu disappears at each page load and has to be started again; best for one task at a time. |
 
-1. From the [latest release](https://github.com/privaterra/fb-ad-disable/releases/latest), download `fb-ad-disable-<version>.zip` and unzip it. (Or clone this repository.)
-2. In Chrome open `chrome://extensions`.
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the `fb-ad-disable` folder (the one containing `manifest.json`).
-5. Pin the extension (puzzle-piece icon → pin) so its icon is visible.
-6. Open [facebook.com](https://www.facebook.com) and make sure you are logged in.
-7. Click the **FB Ad Disable** toolbar icon. The menu appears at the top right of the page.
-8. Choose your tasks and privacy level (see below), tick **Dry run** the first time, and press **Start**.
-9. Wait for the report. The tab moves between pages by itself; a full run takes a few minutes, longer if you have many advertisers.
-
-The extension only runs on Facebook pages and does nothing until you click its icon. Remove it or switch it off in `chrome://extensions` when you are done.
-
-### Option 2: Userscript (Tampermonkey or Violentmonkey)
-
-1. Install [Tampermonkey](https://www.tampermonkey.net/) in Chrome.
-2. Open [`fb-ad-disable.user.js` from the latest release](https://github.com/privaterra/fb-ad-disable/releases/latest/download/fb-ad-disable.user.js) and confirm when Tampermonkey offers to install it. (Or: Tampermonkey icon → **Create a new script**, delete the template, paste the whole content of `fb-ad-disable.js`, and save.) It does not update by itself: install the newer file from a later release when you want it.
-3. Open [facebook.com](https://www.facebook.com), logged in.
-4. Tampermonkey icon → **Open FB Ad Disable**.
-5. Choose your options and press **Start**, as above.
-
-### Option 3: Paste into the DevTools console (nothing to install)
-
-1. Open [facebook.com](https://www.facebook.com), logged in.
-2. Press `F12` (or `Ctrl+Shift+J`, on a Mac `Cmd+Option+J`) and select the **Console** tab.
-3. Chrome blocks pasting into the console the first time: type `allow pasting` and press Enter. Facebook also prints a warning there about pasting code you do not understand. That warning is sound advice in general; read `fb-ad-disable.js` before you paste it.
-4. Paste the whole content of `fb-ad-disable.js` and press Enter. The menu appears.
-5. Choose your options and press **Start**.
-6. **When the page reloads, the menu disappears**, because a pasted script cannot survive a page load. Press `↑` then Enter in the console (or paste again) and the run continues from where it stopped. When the run has just moved between Facebook's two sites, the menu asks first: click **Resume it**. Repeat until the report appears.
-
-To avoid re-pasting, save the script once under **Sources → Snippets → New snippet** and run it with `Ctrl+Enter`.
-
-Console mode is fine for a single task such as *Disable list-based advertisers*, which stays on one page. For a full run, use the extension.
+A full run moves between `www.facebook.com` and `accountscenter.facebook.com`; the extension and the userscript carry on through those page loads by themselves. Choose your tasks and privacy level, tick **Dry run** the first time, press **Start**, leave the tab in the foreground and wait for the report.
 
 ### The menu
 
@@ -295,7 +269,8 @@ A setting is never loosened. If a row already shows something stricter than the 
 - A live run of 1.6.4 confirmed the per-account handling of "Social interactions in ads" ("Already set", with what each account shows). In the same run the **Ad topics** step did badly: 8 topics in 45 minutes, 520 not reached. The log did not say why, because that step logged nothing per topic. 1.7.0 reworked it and logs each topic.
 - A live run of 1.7.0 showed the Ad topics pop-up for the first time. Topics were opened and set correctly, and one already set was recognised. But the step took the row "See less" (the topics already done) for a topic and opened 384 of them before Facebook stopped answering. 1.7.1 leaves that row and "Special topics" alone.
 - A live run of 1.7.1 went through the advertiser steps and the settings without a fault (3 new list-based advertisers of 229 and 5 new advertisers seen of 200; the rest skipped as remembered, in about two minutes). The **Ad topics** step did nothing: it lost its list once it had scrolled to the last row. The log showed the pop-up as it is, a summary with the topics behind "View and manage topics". 1.7.2 is written from that, and the mock pop-up is rebuilt from it.
-- A live run of 1.7.2 confirmed the **Ad topics** step: "View and manage topics" opened, 67 topics listed, 64 set to "See less" in under eight minutes, 3 skipped as remembered, no failure. Its log showed the "Special topics" page (six switches, two already off). The task **Special ad topics**, new in 1.8.0, is written from that log and has not been run on a live account yet.
+- A live run of 1.7.2 confirmed the **Ad topics** step: "View and manage topics" opened, 67 topics listed, 64 set to "See less" in under eight minutes, 3 skipped as remembered, no failure. Its log showed the "Special topics" page (six switches, two already off). The task **Special ad topics**, new in 1.8.0, is written from that log.
+- A live run of 1.8.0 (November 2026) went through every task without a failure: 8 new list-based advertisers of 229 switched to "Don't allow", 8 new advertisers seen hidden, 29 ad topics listed (10 set to "See less", 19 skipped as remembered), and all settings already set. **Special ad topics** found all six switches and read every one as already "See less", so nothing was clicked; four of them had been on in the 1.7.2 log. Turning a special topic off is therefore still covered by the mock tests only.
 - Facebook serves different layouts to different accounts and changes them often. Expect differences, and start with a dry run.
 
 A safety rule that is tested: an option such as "Friends" or "Only me" is only ever clicked inside a dialog, menu or radio group, never elsewhere on the page.
@@ -326,8 +301,8 @@ Each [release](https://github.com/privaterra/fb-ad-disable/releases) has three f
 
 | File | Use |
 | --- | --- |
-| `fb-ad-disable-<version>.zip` | The Chrome extension. Unzip, then **Load unpacked** (Option 1). |
-| `fb-ad-disable.user.js` | The userscript (Option 2). The same file can be pasted into the console (Option 3). |
+| `fb-ad-disable-<version>.zip` | The Chrome extension. Unzip, then **Load unpacked** ([INSTALL.md](INSTALL.md)). The same zip is what is uploaded to the Chrome Web Store. |
+| `fb-ad-disable.user.js` | The userscript. The same file can be pasted into the console. |
 | `SHA256SUMS.txt` | Checksums of the two files above. |
 
 To check a download, put it next to `SHA256SUMS.txt` and run:
@@ -353,6 +328,7 @@ Changes go to `dev`, directly or through a pull request. CI, `npm audit` and Cod
 2. In `CHANGELOG.md`, turn the **Unreleased** section into the section for that version.
 3. Open a pull request from `dev` into `main` and merge it once CI passes.
 4. Run **Release** from the Actions tab, on `main`.
+5. Once the extension is on the Chrome Web Store: upload the release zip as a new package there ([STORE_LISTING.md](STORE_LISTING.md), "After it is published").
 
 The workflow checks that the version matches everywhere, refuses a version that is already released, refuses to publish from any branch but `main`, and creates the tag and the release.
 
@@ -370,17 +346,27 @@ npm test
 npm run build
 ```
 
-`npm run build` writes the release files to `dist/`.
+```bash
+npm run store-assets
+```
+
+`npm run build` writes the release files to `dist/`. `npm run store-assets` draws the extension icons and the Chrome Web Store images from the current script, running against the mock pages; run it again after the panel changes.
 
 | File | Purpose |
 | --- | --- |
 | `fb-ad-disable.js` | The script: userscript header, settings tables, engine, panel. |
 | `manifest.json`, `background.js` | Chrome extension wrapper (toolbar icon opens the menu). |
+| `icons/` | The extension's icons, drawn by `scripts/store-assets.js`. |
+| `store/` | Chrome Web Store images: store icon, five 1280×800 screenshots, promo tiles. |
+| `INSTALL.md` | Installing, updating and removing the extension, userscript or console script. |
+| `PRIVACY.md` | Privacy policy: what is read, what is stored where, what is sent (nothing). |
+| `STORE_LISTING.md` | Everything the Chrome Web Store dashboard asks for, ready to paste. |
 | `test/mock/` | Mock Facebook pages. |
 | `LICENSE` | MIT licence. |
 | `test/run.test.js` | End-to-end tests (Playwright). |
 | `package-lock.json` | The exact library versions the tests run with. |
 | `scripts/release.js` | Builds the release files and checks the version is the same everywhere. |
+| `scripts/store-assets.js` | Draws `icons/` and `store/`. |
 | `CHANGELOG.md` | What changed in each version; a release's notes are its section. |
 | `.github/` | CI (tests, `npm audit`), CodeQL and Dependabot. |
 | `SECURITY.md` | Security review and how the project is kept current. |
