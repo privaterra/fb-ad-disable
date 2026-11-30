@@ -3,7 +3,7 @@
 Notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 Each release on GitHub carries the section for its version.
 
-## [1.8.1]
+## [1.8.1] - 2026-11-30
 
 Ready for the Chrome Web Store. The script works as in 1.8.0; what changed is the package and the documentation.
 
@@ -210,7 +210,7 @@ Development versions, not published.
 - **1.1.0** - Remembered advertisers, log saving, progress bars with time left, advertiser details as CSV.
 - **1.0.0** - First version: the menu, the advertiser and ad-data tasks, the three privacy levels, dry run and the report.
 
-[1.8.1]: https://github.com/privaterra/fb-ad-disable/compare/v1.8.0...dev
+[1.8.1]: https://github.com/privaterra/fb-ad-disable/releases/tag/v1.8.1
 [1.8.0]: https://github.com/privaterra/fb-ad-disable/releases/tag/v1.8.0
 [1.7.2]: https://github.com/privaterra/fb-ad-disable/releases/tag/v1.7.2
 [1.7.1]: https://github.com/privaterra/fb-ad-disable/releases/tag/v1.7.1
