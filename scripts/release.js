@@ -2,7 +2,7 @@
 //
 //   node scripts/release.js
 //
-//   dist/fb-ad-disable-<version>.zip   the Chrome extension: unzip, then "Load unpacked"
+//   dist/fb-ad-disable-<version>.zip   the Chrome extension: unzip, then "Load unpacked"; or upload it to the Chrome Web Store
 //   dist/fb-ad-disable.user.js         the same script, named so a userscript manager offers to install it
 //   dist/SHA256SUMS.txt                checksums of the two files above
 //   dist/notes.md                      this version's section of CHANGELOG.md, for the release page
@@ -47,7 +47,10 @@ fs.mkdirSync(dist);
 
 // Only what the extension needs: no tests, no tooling.
 const zip = `fb-ad-disable-${version}.zip`;
-execFileSync('zip', ['-X', '-q', path.join('dist', zip), 'manifest.json', 'background.js', 'fb-ad-disable.js', 'LICENSE', 'README.md'], { cwd: root });
+// The icons named in manifest.json go in too: the Chrome Web Store refuses a package without them.
+const icons = Object.values(JSON.parse(read('manifest.json')).icons || {});
+for (const icon of icons) if (!fs.existsSync(path.join(root, icon))) fail(`manifest.json names ${icon}, which does not exist (npm run store-assets draws it)`);
+execFileSync('zip', ['-X', '-q', path.join('dist', zip), 'manifest.json', 'background.js', 'fb-ad-disable.js', ...icons, 'LICENSE', 'README.md', 'PRIVACY.md'], { cwd: root });
 fs.copyFileSync(path.join(root, 'fb-ad-disable.js'), path.join(dist, 'fb-ad-disable.user.js'));
 
 const sums = [zip, 'fb-ad-disable.user.js']

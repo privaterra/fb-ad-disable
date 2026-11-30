@@ -1,6 +1,6 @@
 {
   "name": "fb-ad-disable",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "private": true,
   "license": "MIT",
   "description": "Opt out of advertiser lists, restrict ad data use and tighten Facebook privacy settings from one menu.",
@@ -8,7 +8,8 @@
     "test": "node --test test/run.test.js",
     "audit": "npm audit",
     "outdated": "npm outdated",
-    "build": "node scripts/release.js"
+    "build": "node scripts/release.js",
+    "store-assets": "node scripts/store-assets.js"
   },
   "devDependencies": {
     "playwright": "^1.50.0"
