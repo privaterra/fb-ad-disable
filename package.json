@@ -12,7 +12,7 @@
     "store-assets": "node scripts/store-assets.js"
   },
   "devDependencies": {
-    "playwright": "^1.50.0"
+    "playwright": "^1.65.2"
   },
   "engines": {
     "node": ">=20"
